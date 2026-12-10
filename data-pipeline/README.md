@@ -86,8 +86,9 @@ Pilih sesuai kebutuhan:
 
 ### A. Cuma mau training model → unduh data siap pakai
 
-Minta `sms-spam-dataset-v1.0.zip` ke penanggung jawab data. Isinya `train.csv`, `val.csv`, `test.csv`,
-`DATA_CARD.md`, dan EDA. Tidak perlu menjalankan pipeline.
+Unduh `sms-spam-dataset-v1.0.zip` dari halaman
+[**Releases**](https://github.com/johnnwiraaa/SpamGuard-AI/releases) (rilis `data-v1.0`), lalu ekstrak.
+Isinya `train.csv`, `val.csv`, `test.csv`, `DATA_CARD.md`, dan EDA. Tidak perlu menjalankan pipeline.
 
 ```python
 from datasets import load_dataset
@@ -147,7 +148,7 @@ Kembali ke versi lama: `git checkout data-v1.0`, lalu taruh file mentah versi te
 ## Penyimpanan data
 
 Repo ini **tidak memakai remote DVC** (penyimpanan data di cloud), jadi `dvc pull` dan `dvc push` tidak dipakai.
-Data hasil olahan dibagikan sebagai zip ke tim, sedangkan file mentah disimpan oleh penanggung jawab data.
+Data hasil olahan dibagikan sebagai zip di [Releases](https://github.com/johnnwiraaa/SpamGuard-AI/releases), sedangkan file mentah disimpan oleh penanggung jawab data.
 
 Kalau nanti butuh penyimpanan data di cloud (misalnya supaya `dvc pull` bisa dipakai), pilihan gratis yang umum:
 - **DagsHub**: `uv run dvc remote add -d origin https://dagshub.com/<user>/<repo>.dvc`
