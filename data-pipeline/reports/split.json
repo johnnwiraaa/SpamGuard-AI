@@ -1,0 +1,9 @@
+{
+  "train_rows": 53531,
+  "train_spam_ratio": 0.39,
+  "val_rows": 6691,
+  "val_spam_ratio": 0.3899,
+  "test_rows": 6691,
+  "test_spam_ratio": 0.3899,
+  "leaked_groups": 0
+}

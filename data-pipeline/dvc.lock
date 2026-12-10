@@ -1,0 +1,113 @@
+schema: '2.0'
+stages:
+  clean:
+    cmd: python src/clean.py
+    deps:
+    - path: data/raw/super_sms_dataset.csv
+      hash: md5
+      md5: 2719c659f624a9474dee9bcc14724ee0
+      size: 6728482
+    - path: src/clean.py
+      hash: md5
+      md5: b200d7db071339a7d39683378a7701ca
+      size: 2842
+    params:
+      params.yaml:
+        clean:
+          min_length: 2
+          dedupe_lowercase: true
+    outs:
+    - path: data/processed/sms_clean.csv
+      hash: md5
+      md5: 3d4c2d27321f8c0f083317599b543c14
+      size: 6647497
+    - path: reports/clean_report.json
+      hash: md5
+      md5: e1fb38bf2afc5eab31cedbfbc445be59
+      size: 228
+  validate:
+    cmd: python src/validate.py
+    deps:
+    - path: data/processed/sms_clean.csv
+      hash: md5
+      md5: 3d4c2d27321f8c0f083317599b543c14
+      size: 6647497
+    - path: src/validate.py
+      hash: md5
+      md5: 6ce58454e853880505fca2f9700611ec
+      size: 1390
+    outs:
+    - path: reports/validation.json
+      hash: md5
+      md5: f6004eab26d128bd6d504648bfcd284f
+      size: 232
+  split:
+    cmd: python src/split.py
+    deps:
+    - path: data/processed/sms_clean.csv
+      hash: md5
+      md5: 3d4c2d27321f8c0f083317599b543c14
+      size: 6647497
+    - path: reports/validation.json
+      hash: md5
+      md5: f6004eab26d128bd6d504648bfcd284f
+      size: 232
+    - path: src/split.py
+      hash: md5
+      md5: 761e64f076a9c29a72dec5dc6a773cf7
+      size: 2685
+    params:
+      params.yaml:
+        split:
+          val_size: 0.1
+          test_size: 0.1
+          seed: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: ec6f45df6ddad427f14fb25e7d382031
+      size: 665211
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 94c51df3b8e5e114a4155ac310dadccd
+      size: 5315737
+    - path: data/processed/val.csv
+      hash: md5
+      md5: b39ba48c35deee166f330715f6dba104
+      size: 666573
+    - path: reports/split.json
+      hash: md5
+      md5: f2e19090dfb3838dab77b098cd6741d1
+      size: 181
+  profile:
+    cmd: python src/profile_data.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: ec6f45df6ddad427f14fb25e7d382031
+      size: 665211
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 94c51df3b8e5e114a4155ac310dadccd
+      size: 5315737
+    - path: data/processed/val.csv
+      hash: md5
+      md5: b39ba48c35deee166f330715f6dba104
+      size: 666573
+    - path: src/profile_data.py
+      hash: md5
+      md5: 4dcec3714f05b19e2040fb3515928165
+      size: 2522
+    params:
+      params.yaml:
+        profile:
+          models:
+          - distilroberta-base
+          - microsoft/deberta-v3-xsmall
+          max_length: 128
+          max_truncated_pct: 1.0
+    outs:
+    - path: reports/profile.json
+      hash: md5
+      md5: b7cc606aaa776b0f23c3d60f5ae09b8a
+      size: 963

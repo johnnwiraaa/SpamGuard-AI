@@ -1,0 +1,51 @@
+stages:
+  clean:
+    cmd: python src/clean.py
+    deps:
+      - src/clean.py
+      - data/raw/super_sms_dataset.csv
+    params:
+      - clean
+    outs:
+      - data/processed/sms_clean.csv
+    metrics:
+      - reports/clean_report.json:
+          cache: false
+
+  validate:
+    cmd: python src/validate.py
+    deps:
+      - src/validate.py
+      - data/processed/sms_clean.csv
+    metrics:
+      - reports/validation.json:
+          cache: false
+
+  split:
+    cmd: python src/split.py
+    deps:
+      - src/split.py
+      - data/processed/sms_clean.csv
+      - reports/validation.json
+    params:
+      - split
+    outs:
+      - data/processed/train.csv
+      - data/processed/val.csv
+      - data/processed/test.csv
+    metrics:
+      - reports/split.json:
+          cache: false
+
+  profile:
+    cmd: python src/profile_data.py
+    deps:
+      - src/profile_data.py
+      - data/processed/train.csv
+      - data/processed/val.csv
+      - data/processed/test.csv
+    params:
+      - profile
+    metrics:
+      - reports/profile.json:
+          cache: false

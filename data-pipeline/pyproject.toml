@@ -1,0 +1,21 @@
+[project]
+name = "sms-pipeline"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "dvc>=3",
+    "pandas>=3.1.2",
+    "protobuf>=7.37.0",
+    "pytest>=9.2.0",
+    "pyyaml>=6.0.4",
+    "sentencepiece>=0.2.3",
+    "transformers>=5.27.0",
+]
+
+[dependency-groups]
+eda = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "nbconvert>=7.18.0",
+    "nbformat>=5.11.1",
+]

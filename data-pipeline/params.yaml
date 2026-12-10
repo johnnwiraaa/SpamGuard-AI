@@ -1,0 +1,22 @@
+data:
+  raw: data/raw/super_sms_dataset.csv
+  cleaned: data/processed/sms_clean.csv
+  train: data/processed/train.csv
+  val: data/processed/val.csv
+  test: data/processed/test.csv
+
+clean:
+  min_length: 2          # pesan lebih pendek dari ini dibuang
+  dedupe_lowercase: true # duplikat dicek setelah lowercase + rapikan spasi
+
+split:
+  val_size: 0.1
+  test_size: 0.1
+  seed: 42
+
+profile:
+  models:
+    - distilroberta-base
+    - microsoft/deberta-v3-xsmall
+  max_length: 128        # dipakai juga saat tokenisasi di training
+  max_truncated_pct: 1.0 # pipeline gagal kalau lebih banyak pesan yang terpotong

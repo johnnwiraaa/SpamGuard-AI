@@ -1,0 +1,41 @@
+{
+  "tokens": {
+    "distilroberta-base": {
+      "tokenizer": "RobertaTokenizer",
+      "p50": 25,
+      "p95": 55,
+      "p99": 85,
+      "max": 604,
+      "max_length": 128,
+      "pct_truncated": 0.179,
+      "pct_with_unk": 0.0
+    },
+    "microsoft/deberta-v3-xsmall": {
+      "tokenizer": "DebertaV2Tokenizer",
+      "p50": 25,
+      "p95": 53,
+      "p99": 81,
+      "max": 574,
+      "max_length": 128,
+      "pct_truncated": 0.158,
+      "pct_with_unk": 0.0
+    }
+  },
+  "style_shortcut": {
+    "train": {
+      "pct_lowercase_no_punct": 22.26,
+      "spam_ratio_lowercase_no_punct": 0.8874,
+      "spam_ratio_other": 0.2476
+    },
+    "val": {
+      "pct_lowercase_no_punct": 22.42,
+      "spam_ratio_lowercase_no_punct": 0.888,
+      "spam_ratio_other": 0.246
+    },
+    "test": {
+      "pct_lowercase_no_punct": 23.14,
+      "spam_ratio_lowercase_no_punct": 0.8798,
+      "spam_ratio_other": 0.2425
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "columns_are_text_label": true,
+  "no_missing_values": true,
+  "labels_are_binary": true,
+  "both_classes_present": true,
+  "no_duplicate_text": true,
+  "min_length_respected": true,
+  "no_leading_trailing_space": true
+}

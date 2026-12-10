@@ -1,0 +1,11 @@
+{
+  "rows_in": 67010,
+  "dropped_missing": 2,
+  "dropped_invalid_label": 0,
+  "dropped_too_short": 0,
+  "dropped_conflicting_label": 0,
+  "dropped_duplicates": 95,
+  "rows_out": 66913,
+  "spam": 26093,
+  "ham": 40820
+}
