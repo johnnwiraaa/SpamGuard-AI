@@ -1,0 +1,9 @@
+# Python 3.11 | Streamlit dan inferensi SMS
+# Pasang varian CPU atau CUDA dari PyTorch sesuai README terlebih dahulu.
+torch==2.9.1
+transformers==5.27.1
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface-hub==2.7.0
+numpy==2.4.6
+streamlit>=1.45,<2

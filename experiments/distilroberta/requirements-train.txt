@@ -1,0 +1,10 @@
+# Tambahan untuk menjalankan experiment1.ipynb di VS Code
+-r requirements.txt
+datasets==5.2.0
+accelerate==1.16.0
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+ipykernel==7.4.0
+ipython==9.19.1
+ipywidgets>=8.1,<9
