@@ -1,0 +1,85 @@
+{
+  "training": {
+    "base_model": "microsoft/deberta-v3-xsmall",
+    "base_revision": "4b419818330868dff6a60ad3e6b1c730f8b8c0c6",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "bf16": true,
+    "batch_size": 16,
+    "gradient_accumulation_steps": 1,
+    "epochs": 3,
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "datasets": "4.8.5",
+      "accelerate": "1.16.0",
+      "scikit-learn": "1.10.0",
+      "sentencepiece": "0.2.3"
+    }
+  },
+  "dataset": {
+    "version": "1.0",
+    "pipeline_repo": "https://github.com/johnnwiraaa/SpamGuard-AI",
+    "pipeline_commit": "d55a89de417bee28169be4137644cb3da11f01e5b4f8d0ac0fdb0d1ebacd022c",
+    "sha256": {
+      "train.csv": "d2047fa8520c32d79bdd501efc7fd6831339163d2f7b6332ab467508f139da76",
+      "val.csv": "f6d947f0fd59fa4ebcae45978de165ff66b6571a5d33d97209c56e72083d8ffb",
+      "test.csv": "55757802f5ca2c206ff6193b5841af427a6f2e46368705af6eaf64b32ee1beea"
+    }
+  },
+  "validation": [
+    {
+      "epoch": 1.0,
+      "eval_loss": 0.03578076884150505,
+      "eval_precision_spam": 0.9976771196283392,
+      "eval_recall_spam": 0.987734764277501,
+      "eval_f1_spam": 0.9926810477657936
+    },
+    {
+      "epoch": 2.0,
+      "eval_loss": 0.027561558410525322,
+      "eval_precision_spam": 0.9961508852963818,
+      "eval_recall_spam": 0.99195093905711,
+      "eval_f1_spam": 0.9940464758978298
+    },
+    {
+      "epoch": 3.0,
+      "eval_loss": 0.029669659212231636,
+      "eval_precision_spam": 0.9961389961389961,
+      "eval_recall_spam": 0.9888846301264852,
+      "eval_f1_spam": 0.9924985574148875
+    }
+  ],
+  "best_epoch": 2.0,
+  "test": {
+    "overall": {
+      "precision_spam": 0.9930849020361122,
+      "recall_spam": 0.9908010732081257,
+      "f1_spam": 0.9919416730621642,
+      "samples": 6691,
+      "true_positives": 2585,
+      "false_positives": 18,
+      "false_negatives": 24,
+      "true_negatives": 4064
+    },
+    "lowercase_without_selected_punctuation": {
+      "precision_spam": 0.997039230199852,
+      "recall_spam": 0.9889867841409692,
+      "f1_spam": 0.9929966826391449,
+      "samples": 1548,
+      "true_positives": 1347,
+      "false_positives": 4,
+      "false_negatives": 15,
+      "true_negatives": 182
+    },
+    "other": {
+      "precision_spam": 0.9888178913738019,
+      "recall_spam": 0.9927826784282278,
+      "f1_spam": 0.990796318527411,
+      "samples": 5143,
+      "true_positives": 1238,
+      "false_positives": 14,
+      "false_negatives": 9,
+      "true_negatives": 3882
+    }
+  }
+}
