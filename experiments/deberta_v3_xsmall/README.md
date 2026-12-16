@@ -62,6 +62,8 @@ if submitted:
 
 ## Training dan evaluasi
 
+Buka [notebook evaluasi DeBERTa](DeBERTa-evaluasi-Colab.ipynb) untuk melihat tabel metrik, grafik, dan confusion matrix langsung di GitHub.
+
 Buat environment training terpisah dan pasang `requirements-train.txt`. Untuk training di GPU, pasang build PyTorch CUDA yang cocok dengan perangkat. Siapkan tiga CSV SMS Spam Dataset v1.0 dan arahkan `--data-dir` ke foldernya. [GitHub Releases](https://github.com/johnnwiraaa/SpamGuard-AI/releases)
 
 ```powershell
