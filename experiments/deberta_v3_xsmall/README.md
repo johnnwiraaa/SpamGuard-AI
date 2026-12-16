@@ -71,3 +71,7 @@ python experiments/deberta_v3_xsmall/train.py evaluate --data-dir "D:\path\to\da
 ```
 
 Pakai `--bf16` untuk mengulang konfigurasi training asli jika GPU mendukungnya. Model terbaik dipilih dari epoch 2 dengan F1 validation 99,40%. Precision, recall, dan F1 spam pada test masing-masing 99,31%, 99,08%, dan 99,19%. Split bawaan masih memuat beberapa varian template antar-split. [Laporan evaluasi](reports/evaluation.json)
+
+Perintah `train` mencetak durasi, checkpoint terbaik, dan tabel metrik per epoch, lalu menyimpan `training_history.png` di folder `reports/` dalam `--run-dir`. Kolom `train_loss_log` memperkirakan loss per epoch dari interval logging Trainer.
+
+Perintah `evaluate` mencetak tabel validation dan test, classification report per kelas, serta jumlah false positive dan false negative. Plot `confusion_matrix.png` disimpan di folder laporan yang sama. Kamu bisa menjalankannya dengan checkpoint yang sudah ada melalui `--model-dir`. Jika `--run-dir` juga berisi `checkpoints/trainer_state.json` dari run yang sama, laporan training ikut ditampilkan.
